@@ -22,7 +22,7 @@ O projeto tem como objetivo ensinar xadrez de forma interativa, oferecendo conte
 - [x] Módulo de Movimento das Peças
 - [x] Exercícios interativos
 - [x] Sistema de pontuação
-- [ ] Estatísticas
+- [x] Estatísticas
       
 ## Tecnologias Utilizadas
 
@@ -53,9 +53,6 @@ Desenvolvido pelos alunos do curso Técnico em Desenvolvimento de Sistemas da ET
 - Perfil
 - Área Administrativa
 - Curso Inicial
-
-### Em desenvolvimento
-
 - Exercícios
 - Progresso
 - Estatísticas
