@@ -7,7 +7,7 @@ O projeto tem como objetivo ensinar xadrez de forma interativa, oferecendo conte
 ## Objetivos
 
 - Tornar o aprendizado do xadrez mais acessível.
-- Auxiliar jogadores iniciantes e intermediarios através de conteúdos organizados.
+- Auxiliar jogadores iniciantes através de conteúdos organizados.
 - Oferecer uma plataforma intuitiva para estudo.
 - Registrar e orientar o progresso do usuário.
 
