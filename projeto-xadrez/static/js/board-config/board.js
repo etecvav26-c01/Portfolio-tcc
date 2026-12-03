@@ -5,10 +5,6 @@ export class PLBoard {
     this.element = element;
     this.allowMove = config.allowMove ?? true;
 
-    /*
-      onMove(move) é chamado depois de uma jogada legal.
-      Se devolver false, a jogada é desfeita e a peça volta para a casa.
-    */
     this.onMove = config.onMove || null;
 
     this.game = new Chess();
@@ -23,7 +19,6 @@ export class PLBoard {
       onSnapEnd: () => this.onSnapEnd(),
     });
 
-    // O chessboard.js não se ajusta sozinho quando a janela muda de tamanho.
     window.addEventListener("resize", () => this.board.resize());
 
     if (config.fen) {
@@ -37,12 +32,7 @@ export class PLBoard {
   ============================================================
   */
   onDragStart(source, piece) {
-    /*
-      Não usamos game.isGameOver() aqui: o chess.js o considera verdadeiro
-      em posições com material insuficiente (ex.: rei contra rei, ou rei e
-      cavalo contra rei), o que travava vários exercícios didáticos.
-      A legalidade da jogada é validada pelo próprio game.move() no onDrop.
-    */
+
     if (!this.allowMove) {
       return false;
     }
@@ -111,8 +101,6 @@ export class PLBoard {
   /*
   ============================================================
   LOAD FEN
-  Por padrão, o tabuleiro gira para a cor de quem joga.
-  Passe { orientation: "white" } para fixar a visão.
   ============================================================
   */
   loadFEN(fen, { orientation } = {}) {

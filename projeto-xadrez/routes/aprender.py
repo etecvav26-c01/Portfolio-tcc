@@ -32,6 +32,18 @@ MODULOS = {
         "aulas": 3,
         "descricao": "Princípios importantes para começar uma partida corretamente.",
     },
+        "estrategia": {
+        "titulo": "Estratégia e Planejamento",
+        "icone": "♘",
+        "aulas": 5,
+        "descricao": "Tudo o que concerne calculo a longo prazo e jogo posicional.",
+    },
+        "finais": {
+        "titulo": "Finais de Partida",
+        "icone": "♔",
+        "aulas": 5,
+        "descricao": "Tudo o que concerne calculo a longo prazo e jogo posicional.",
+    },
 }
 
 

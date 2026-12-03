@@ -299,4 +299,108 @@ export const cursos = {
       },
     ],
   },
+  estrategia: {
+    titulo: "Estratégia e Planejamento",
+
+    aulas: [
+      {
+        titulo: "Atividade das peças",
+        conteudo: `
+          <p>Uma peça ativa participa do jogo, controla casas importantes e cria ameaças. Uma peça mal posicionada pode ficar sem funções, mesmo que ainda esteja no tabuleiro.</p>
+          <p><strong>Exemplo:</strong> um cavalo no centro normalmente controla mais casas do que um cavalo preso em um canto. Procure melhorar a pior peça antes de iniciar um ataque.</p>
+          <p>Observe o tabuleiro e tente escolher casas nas quais suas peças tenham mais mobilidade.</p>
+        `,
+        fen: "k7/8/8/8/8/8/8/1N5K w - - 0 1"
+      },
+      {
+        titulo: "Colunas abertas",
+        conteudo: `
+          <p>Uma coluna aberta é aquela que não possui peões. Ela pode ser utilizada pelas torres para entrar na posição adversária.</p>
+          <p><strong>Exemplo:</strong> colocar uma torre em uma coluna aberta permite pressionar casas e, em algumas posições, alcançar a sétima fileira.</p>
+          <p>Procure colocar suas torres em colunas abertas ou semiabertas e evite deixá-las passivas atrás dos próprios peões.</p>
+        `,
+        fen: "7k/8/8/8/8/8/8/R6K w - - 0 1"
+      },
+      {
+        titulo: "Casas fortes e postos avançados",
+        conteudo: `
+          <p>Uma casa forte é uma casa que pode ser ocupada por uma peça sem ser facilmente expulsa por peões adversários.</p>
+          <p>Os cavalos costumam aproveitar muito bem os postos avançados, principalmente quando ficam centralizados e apoiados por peões.</p>
+          <p><strong>Exemplo:</strong> um cavalo em d5 pode controlar casas importantes e criar ameaças em diferentes partes do tabuleiro.</p>
+        `,
+        fen: "k7/8/8/3N4/8/8/8/7K w - - 0 1"
+      },
+      {
+        titulo: "Estrutura de peões",
+        conteudo: `
+          <p>A estrutura de peões é a forma como os peões estão organizados. Ela influencia o espaço, a mobilidade das peças e os planos de cada jogador.</p>
+          <p>Peões dobrados ficam na mesma coluna; peões isolados não possuem peões vizinhos nas colunas ao lado; e peões passados não encontram peões adversários capazes de impedir seu avanço.</p>
+          <p><strong>Exemplo:</strong> um peão passado pode se tornar uma ameaça importante no final, pois busca chegar à última fileira para ser promovido.</p>
+        `,
+        fen: "k7/8/8/4P3/8/8/8/4K3 w - - 0 1"
+      },
+      {
+        titulo: "Criando um plano",
+        conteudo: `
+          <p>Um plano é uma sequência de ideias para melhorar a posição. Antes de jogar, observe a segurança dos reis, a atividade das peças, a estrutura de peões e as fraquezas do adversário.</p>
+          <p><strong>Exemplo:</strong> se o adversário possui um peão isolado, você pode colocar uma torre na coluna correspondente e aumentar a pressão sobre ele.</p>
+          <p>Não é necessário calcular dez jogadas em todas as posições. Comece identificando o principal elemento estratégico e escolha uma jogada que melhore sua posição.</p>
+        `,
+        fen: "k7/8/8/8/3p4/8/8/3R3K w - - 0 1"
+      }
+    ]
+  },
+
+  finais: {
+    titulo: "Finais de Partida",
+
+    aulas: [
+      {
+        titulo: "O papel do rei no final",
+        conteudo: `
+          <p>No final, quando há menos peças no tabuleiro, o rei deixa de ser apenas uma peça que precisa ficar protegida. Ele se torna uma peça ativa.</p>
+          <p>Procure centralizar o rei e aproximá-lo dos peões importantes. Um rei ativo pode apoiar o avanço dos próprios peões e impedir o avanço dos adversários.</p>
+          <p><strong>Exemplo:</strong> em uma posição com poucos peões, aproximar o rei do centro pode ser mais importante do que realizar uma jogada distante com um peão. (O rei branco está mais ativo do que o rei preto na posição)</p>
+        `,
+        fen: "k7/8/8/8/4K3/8/8/8 w - - 0 1"
+      },
+      {
+        titulo: "Oposição",
+        conteudo: `
+          <p>A oposição é uma situação em que os reis ficam frente a frente, separados por uma quantidade ímpar de casas, com casas entre eles.</p>
+          <p>Ela é importante porque o jogador que não precisa mover pode, em determinadas posições, impedir a passagem do rei adversário.</p>
+          <p><strong>Exemplo:</strong> em finais de rei e peão, conquistar a oposição pode permitir que o rei avance e ajude o peão a chegar à promoção. (Nesse caso, se for vez das brancas elas ganham a oposição,e se for a vez das negras elas ganham a oposição ao mover o rei na frente do rei branco)</p>
+        `,
+        fen: "8/8/8/8/3k4/8/4K3/8 w - - 0 1"
+      },
+      {
+        titulo: "Peão passado e promoção",
+        conteudo: `
+          <p>Um peão passado não possui peões adversários à sua frente ou nas colunas vizinhas capazes de capturá-lo ou bloquear seu avanço.</p>
+          <p>O objetivo é avançar o peão com o apoio do rei. Ao alcançar a última fileira, ele pode ser promovido, geralmente a uma dama.</p>
+          <p><strong>Exemplo:</strong> antes de avançar um peão, confira se o rei adversário consegue alcançá-lo e se seu próprio rei pode protegê-lo.</p>
+        `,
+        fen: "8/8/8/4P3/4K3/8/8/k7 w - - 0 1"
+      },
+      {
+        titulo: "Quadrado do peão",
+        conteudo: `
+          <p>O quadrado do peão é uma forma prática de avaliar se o rei adversário consegue alcançar um peão passado antes da promoção.</p>
+          <p>Imagine um quadrado que vai da casa do peão até a casa de promoção, com a mesma distância para os lados. Se o rei adversário estiver fora desse quadrado e for sua vez de jogar, normalmente não conseguirá alcançar o peão apenas caminhando.</p>
+          <p><strong>Exemplo:</strong> use essa regra para decidir se o rei precisa correr atrás do peão ou se pode buscar outro objetivo.</p>
+        `,
+        fen: "8/8/8/8/8/4P3/8/k6K w - - 0 1"
+      },
+      {
+        titulo: "Finais de torre",
+        conteudo: `
+          <p>Os finais de torre aparecem com frequência e exigem atividade. Em muitos casos, uma torre ativa vale mais do que uma torre passiva defendendo peões.</p>
+          <p>Procure colocar a torre atrás de peões passados, atacar peões fracos e manter o rei ativo. A torre também pode dar xeques laterais para dificultar o avanço do rei adversário.</p>
+          <p><strong>Exemplo:</strong> uma torre atrás de um peão passado pode apoiá-lo durante o avanço e, ao mesmo tempo, limitar a atividade do adversário.</p>
+        `,
+        fen: "7k/8/8/8/8/8/8/R6K w - - 0 1"
+      }
+    ]
+  },
+
 };
