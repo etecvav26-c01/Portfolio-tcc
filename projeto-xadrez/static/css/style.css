@@ -2,8 +2,6 @@
    PRIMEIRO LANCE — estilos
    Paleta original mantida: fundo #121212, cartões #1E1E1E,
    bordas #2E2E2E, dourado #C9A227 (hover #E0B93B), texto #F5F5F5.
-   O Bootstrap 5.3 roda em modo escuro (data-bs-theme="dark" no <html>);
-   aqui só ajustamos as variáveis dele, sem depender de !important.
    ============================================================ */
 
 :root {
@@ -34,9 +32,11 @@ body {
     height: 100%;
 }
 
+/* Estrutura Flexbox global para manter o rodapé embaixo */
 body {
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
 }
 
 main {
@@ -104,8 +104,6 @@ h1, h2, h3, h4, h5 {
     --bs-card-color: var(--pl-text);
 }
 
-/* Só os cartões que são "links" levantam no hover
-   (antes todos levantavam, inclusive o do tabuleiro). */
 .card-hover {
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -147,7 +145,7 @@ h1, h2, h3, h4, h5 {
 }
 
 .pl-navbar .navbar-brand img {
-    height: 36px;
+    height: 32px;
     width: auto;
 }
 
@@ -155,6 +153,7 @@ h1, h2, h3, h4, h5 {
     color: #D8D8D8;
     font-weight: 500;
     border-radius: 8px;
+    padding: 0.5rem 0.75rem;
 }
 
 .pl-navbar .nav-link:hover,
@@ -169,7 +168,7 @@ h1, h2, h3, h4, h5 {
 }
 
 .pl-main {
-    padding-top: 96px;
+    padding-top: 24px;
     padding-bottom: 48px;
 }
 

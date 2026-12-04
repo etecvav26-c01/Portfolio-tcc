@@ -13,7 +13,7 @@
     {% block head %}{% endblock %}
 </head>
 
-<body>
+<body class="d-flex flex-column min-vh-100">
 
     {% set caminho = request.path %}
 
@@ -21,77 +21,114 @@
     <nav class="navbar navbar-expand-lg fixed-top pl-navbar">
         <div class="container">
 
-            <a class="navbar-brand" href="/">
-                <img src="{{ url_for('static', filename='img/logo-icon.png') }}" alt="">
-                Primeiro Lance
+            <a class="navbar-brand d-flex align-items-center gap-2 text-truncate" href="/">
+                <img src="{{ url_for('static', filename='img/logo-icon.png') }}" alt="Logo Primeiro Lance" style="max-height: 32px; width: auto;">
+                <span>Primeiro Lance</span>
             </a>
 
-            <button class="navbar-toggler" type="button"
+            <button class="navbar-toggler border-0" type="button"
                     data-bs-toggle="offcanvas" data-bs-target="#menuPrincipal"
                     aria-controls="menuPrincipal" aria-label="Abrir menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="offcanvas offcanvas-end" tabindex="-1" id="menuPrincipal">
-                <div class="offcanvas-header">
-                    <h5 class="offcanvas-title text-gold">Primeiro Lance</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
-                </div>
+            <!-- Menu visível apenas no Desktop (lg+) -->
+            <div class="collapse navbar-collapse d-none d-lg-flex">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if caminho == '/' }}" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if caminho.startswith('/aprender') }}" href="/aprender">Aprender</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if caminho.startswith('/exercicios') }}" href="/exercicios">Exercícios</a>
+                    </li>
+                </ul>
 
-                <div class="offcanvas-body">
-                    <ul class="navbar-nav me-auto">
+                <ul class="navbar-nav align-items-center gap-2">
+                    {% if session.get("usuario_id") %}
                         <li class="nav-item">
-                            <a class="nav-link {{ 'active' if caminho == '/' }}" href="/">Home</a>
+                            <a class="nav-link {{ 'active' if caminho == '/perfil' }}" href="/perfil">
+                                👤 {{ session.get("usuario_nome") }}
+                            </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ 'active' if caminho.startswith('/aprender') }}" href="/aprender">Aprender</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ 'active' if caminho.startswith('/exercicios') }}" href="/exercicios">Exercícios</a>
-                        </li>
-                    </ul>
 
-                    <hr class="d-lg-none">
-
-                    <ul class="navbar-nav align-items-lg-center gap-lg-1">
-                        {% if session.get("usuario_id") %}
-
+                        {% if session.get("admin") %}
                             <li class="nav-item">
-                                <a class="nav-link {{ 'active' if caminho == '/perfil' }}" href="/perfil">
-                                    👤 {{ session.get("usuario_nome") }}
-                                </a>
+                                <a class="nav-link {{ 'active' if caminho.startswith('/admin') }}" href="/admin">⚙️ Admin</a>
                             </li>
-
-                            {% if session.get("admin") %}
-                                <li class="nav-item">
-                                    <a class="nav-link {{ 'active' if caminho.startswith('/admin') }}" href="/admin">⚙️ Admin</a>
-                                </li>
-                            {% endif %}
-
-                            <li class="nav-item">
-                                <a class="nav-link text-danger" href="/logout">Sair</a>
-                            </li>
-
-                        {% else %}
-
-                            <li class="nav-item mt-2 mt-lg-0">
-                                <a class="btn btn-outline-primary w-100" href="/login">Entrar</a>
-                            </li>
-                            <li class="nav-item mt-2 mt-lg-0">
-                                <a class="btn btn-primary w-100" href="/cadastro">Criar conta</a>
-                            </li>
-
                         {% endif %}
-                    </ul>
-                </div>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-danger" href="/logout">Sair</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="btn btn-outline-primary btn-sm px-3" href="/login">Entrar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-primary btn-sm px-3" href="/cadastro">Criar conta</a>
+                        </li>
+                    {% endif %}
+                </ul>
             </div>
 
         </div>
     </nav>
 
+    <!-- OFFCANVAS MOBILE (Fora da nav fixed-top para evitar bugs de sobreposição/altura) -->
+    <div class="offcanvas offcanvas-end d-lg-none" tabindex="-1" id="menuPrincipal" aria-labelledby="menuPrincipalLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title text-gold" id="menuPrincipalLabel">Primeiro Lance</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+        </div>
+
+        <div class="offcanvas-body d-flex flex-column justify-content-between">
+            <ul class="navbar-nav gap-1">
+                <li class="nav-item">
+                    <a class="nav-link py-2 {{ 'active' if caminho == '/' }}" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link py-2 {{ 'active' if caminho.startswith('/aprender') }}" href="/aprender">Aprender</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link py-2 {{ 'active' if caminho.startswith('/exercicios') }}" href="/exercicios">Exercícios</a>
+                </li>
+            </ul>
+
+            <div class="mt-4 pt-3 border-top">
+                {% if session.get("usuario_id") %}
+                    <ul class="navbar-nav gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link py-2 {{ 'active' if caminho == '/perfil' }}" href="/perfil">
+                                👤 {{ session.get("usuario_nome") }}
+                            </a>
+                        </li>
+
+                        {% if session.get("admin") %}
+                            <li class="nav-item">
+                                <a class="nav-link py-2 {{ 'active' if caminho.startswith('/admin') }}" href="/admin">⚙️ Admin</a>
+                            </li>
+                        {% endif %}
+
+                        <li class="nav-item mt-2">
+                            <a class="btn btn-outline-danger w-100" href="/logout">Sair</a>
+                        </li>
+                    </ul>
+                {% else %}
+                    <div class="d-grid gap-2">
+                        <a class="btn btn-outline-primary" href="/login">Entrar</a>
+                        <a class="btn btn-primary" href="/cadastro">Criar conta</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
     <!-- CONTEÚDO -->
-    <main>
-        <div class="container pl-main">
+    <main class="flex-grow-1 pt-5 mt-3">
+        <div class="container pl-main py-3">
 
             {# mensagens de flash (sucesso, erro, aviso) aparecem em qualquer página #}
             {% with mensagens = get_flashed_messages(with_categories=true) %}
@@ -108,9 +145,12 @@
         </div>
     </main>
 
-    <footer class="footer">
-        <small>Trabalho fictício para o TCC em Desenvolvimento de Sistemas — ETECVAV</small>
-        <div>Primeiro Lance © 2026</div>
+    <!-- FOOTER -->
+    <footer class="footer mt-auto py-3 border-top">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center text-center text-md-start gap-2">
+            <small class="text-body-secondary">Trabalho fictício para o TCC em Desenvolvimento de Sistemas — ETECVAV</small>
+            <div class="small fw-semibold">Primeiro Lance © 2026</div>
+        </div>
     </footer>
 
     <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
