@@ -309,6 +309,7 @@ export const cursos = {
           <p>Uma peça ativa participa do jogo, controla casas importantes e cria ameaças. Uma peça mal posicionada pode ficar sem funções, mesmo que ainda esteja no tabuleiro.</p>
           <p><strong>Exemplo:</strong> um cavalo no centro normalmente controla mais casas do que um cavalo preso em um canto. Procure melhorar a pior peça antes de iniciar um ataque.</p>
           <p>Observe o tabuleiro e tente escolher casas nas quais suas peças tenham mais mobilidade.</p>
+          <p>Veja que o cavalo de b1 ataa apenas 3 casas, enquanto se estivesse no centro atacaria 8 casas.</p>
         `,
         fen: "k7/8/8/8/8/8/8/1N5K w - - 0 1"
       },
@@ -319,16 +320,16 @@ export const cursos = {
           <p><strong>Exemplo:</strong> colocar uma torre em uma coluna aberta permite pressionar casas e, em algumas posições, alcançar a sétima fileira.</p>
           <p>Procure colocar suas torres em colunas abertas ou semiabertas e evite deixá-las passivas atrás dos próprios peões.</p>
         `,
-        fen: "7k/8/8/8/8/8/8/R6K w - - 0 1"
+        fen: "1r5k/1ppppppp/8/8/8/8/1PPPPPPP/R6K w - - 0 1"
       },
       {
         titulo: "Casas fortes e postos avançados",
         conteudo: `
           <p>Uma casa forte é uma casa que pode ser ocupada por uma peça sem ser facilmente expulsa por peões adversários.</p>
           <p>Os cavalos costumam aproveitar muito bem os postos avançados, principalmente quando ficam centralizados e apoiados por peões.</p>
-          <p><strong>Exemplo:</strong> um cavalo em d5 pode controlar casas importantes e criar ameaças em diferentes partes do tabuleiro.</p>
+          <p><strong>Exemplo:</strong> um cavalo em d5 pode controlar casas importantes e criar ameaças em diferentes partes do tabuleiro. (Nessa posição famosa, o "Cavalo do Kasparov" está em d3, e controla o jogo todo)</p>
         `,
-        fen: "k7/8/8/3N4/8/8/8/7K w - - 0 1"
+        fen: "2r1r3/3n1pk1/3P1qbp/8/Np4p1/1P1n1PP1/3Q2BP/1N1R1RK1 b - - 0 30"
       },
       {
         titulo: "Estrutura de peões",
@@ -337,7 +338,7 @@ export const cursos = {
           <p>Peões dobrados ficam na mesma coluna; peões isolados não possuem peões vizinhos nas colunas ao lado; e peões passados não encontram peões adversários capazes de impedir seu avanço.</p>
           <p><strong>Exemplo:</strong> um peão passado pode se tornar uma ameaça importante no final, pois busca chegar à última fileira para ser promovido.</p>
         `,
-        fen: "k7/8/8/4P3/8/8/8/4K3 w - - 0 1"
+        fen: "8/8/4k3/1PP5/8/8/8/7K w - - 0 1"
       },
       {
         titulo: "Criando um plano",
@@ -346,7 +347,7 @@ export const cursos = {
           <p><strong>Exemplo:</strong> se o adversário possui um peão isolado, você pode colocar uma torre na coluna correspondente e aumentar a pressão sobre ele.</p>
           <p>Não é necessário calcular dez jogadas em todas as posições. Comece identificando o principal elemento estratégico e escolha uma jogada que melhore sua posição.</p>
         `,
-        fen: "k7/8/8/8/3p4/8/8/3R3K w - - 0 1"
+        fen: "4k3/7p/2p4p/1p2p3/4P2p/2P2PP1/8/4K3 w - - 0 1"
       }
     ]
   },
@@ -398,7 +399,7 @@ export const cursos = {
           <p>Procure colocar a torre atrás de peões passados, atacar peões fracos e manter o rei ativo. A torre também pode dar xeques laterais para dificultar o avanço do rei adversário.</p>
           <p><strong>Exemplo:</strong> uma torre atrás de um peão passado pode apoiá-lo durante o avanço e, ao mesmo tempo, limitar a atividade do adversário.</p>
         `,
-        fen: "7k/8/8/8/8/8/8/R6K w - - 0 1"
+        fen: "r6k/8/8/8/8/8/P7/R6K w - - 0 1"
       }
     ]
   },

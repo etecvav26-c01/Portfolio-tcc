@@ -3,14 +3,14 @@ import pymysql
 from database.connection import conectar_bd
 
 # Deve bater com a quantidade de exercícios em static/js/exercises/exercises.js
-TOTAL_EXERCICIOS = 40
+TOTAL_EXERCICIOS = 100
 
 # Maior pontuação de um exercício (os de abertura valem 25)
-PONTOS_MAXIMOS_POR_EXERCICIO = 25
+PONTOS_MAXIMOS_POR_EXERCICIO = 35
 
 NIVEIS = [
-    (500, "Avançado"),
-    (250, "Intermediário"),
+    (1000, "Avançado"),
+    (500, "Intermediário"),
     (100, "Aprendiz"),
 ]
 
